@@ -1,9 +1,16 @@
 <?php require '../config/database.php';
 $pageTitle='Tarefas';$status=$_GET['status']??'';
 $sql='SELECT * FROM tarefas';
-if($status!==''){$sql.=" WHERE status='Pendente'";} 
+if($status!==''){
+    $sql .= ' WHERE status = :status';
+}
 $sql.=' ORDER BY prazo';
-$tarefas=$pdo->query($sql)->fetchAll();
+$stmt=$pdo->prepare($sql);
+if($status!==''){
+    $stmt->bindValue(':status',$status);
+}
+$stmt->execute();
+$tarefas=$stmt->fetchAll();
 require '../includes/header.php';?>
 <div class="head">
     <div>
