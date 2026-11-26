@@ -17,9 +17,13 @@ require '../includes/header.php';?>
     <h1><?=$pageTitle?></h1>
     <a class="btn gray" href="index.php">Voltar</a>
 </div>
-<?php if(isset($_GET['erro'])):?>
-    <p class="alert">Erro ao gravar. Verifique os dados.</p>
-    <?php endif;?><section class="panel">
+<?php if(isset($_GET['erro'])):
+    if ($_GET['erro'] === 'dados'): ?>
+        <p class="alert">Dados inválidos. Preencha o título, o responsável e o prazo.</p>
+    <?php else: ?>
+        <p class="alert">Erro ao gravar a tarefa. Verifique os dados informados.</p>
+    <?php endif;
+endif;?><section class="panel">
         <form method="post" action="salvar.php" class="grid">
             <input type="hidden" name="id" value="<?=$id?>">
             <div class="field full">
