@@ -12,6 +12,11 @@ if($status!==''){
 $stmt->execute();
 $tarefas=$stmt->fetchAll();
 require '../includes/header.php';?>
+<?php if (isset($_GET['mensagem']) && $_GET['mensagem'] === 'excluido'): ?>
+    <div class="alert" style="background:#e5f6ed;color:#12633f">
+        Tarefa excluída com sucesso!
+    </div>
+<?php endif; ?>
 <div class="head">
     <div>
         <h1>Tarefas</h1>

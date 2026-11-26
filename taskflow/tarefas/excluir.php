@@ -4,5 +4,5 @@ if ($id) {
     $q = $pdo->prepare('DELETE FROM tarefas WHERE id=?');
     $q->execute([$id]);
 }
-header('Location: index.php');
+header('Location: index.php?mensagem=excluido');
 exit;
